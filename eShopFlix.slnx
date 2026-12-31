@@ -1,1 +1,13 @@
-<Solution />
+<Solution>
+  <Folder Name="/Apigateways/" />
+  <Folder Name="/BackendServices/" />
+  <Folder Name="/BackendServices/AuthService/">
+    <Project Path="BackendServices/AuthService/AuthService.API/AuthService.API.csproj" />
+    <Project Path="BackendServices/AuthService/AuthService.Application/AuthService.Application.csproj" />
+    <Project Path="BackendServices/AuthService/AuthService.Domain/AuthService.Domain.csproj" />
+    <Project Path="BackendServices/AuthService/AuthService.Infrastructure/AuthService.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/BackendServices/CatalogService/" />
+  <Folder Name="/Docs/" />
+  <Folder Name="/FrontendServices/" />
+</Solution>
