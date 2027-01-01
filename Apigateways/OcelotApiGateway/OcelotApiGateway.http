@@ -1,0 +1,10 @@
+@OcelotApiGateway_HostAddress = http://localhost:7095
+
+GET {{OcelotApiGateway_HostAddress}}/auth/login
+Accept: application/json
+Content-Type: application/json
+{
+    "email": "user@gmail.com",
+    "password": "User@12345678"
+}
+###

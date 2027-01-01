@@ -1,5 +1,7 @@
 <Solution>
-  <Folder Name="/Apigateways/" />
+  <Folder Name="/Apigateways/">
+    <Project Path="Apigateways/OcelotApiGateway/OcelotApiGateway.csproj" />
+  </Folder>
   <Folder Name="/BackendServices/" />
   <Folder Name="/BackendServices/AuthService/">
     <Project Path="BackendServices/AuthService/AuthService.API/AuthService.API.csproj" />
@@ -9,5 +11,7 @@
   </Folder>
   <Folder Name="/BackendServices/CatalogService/" />
   <Folder Name="/Docs/" />
-  <Folder Name="/FrontendServices/" />
+  <Folder Name="/FrontendServices/">
+    <Project Path="eShopFlix.Web/eShopFlix.Web.csproj" />
+  </Folder>
 </Solution>

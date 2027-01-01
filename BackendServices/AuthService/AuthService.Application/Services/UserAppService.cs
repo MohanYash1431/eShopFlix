@@ -66,9 +66,9 @@ namespace AuthService.Application.Services
 
             if(user != null)
             {
-                System.Diagnostics.Debug.WriteLine($"✅ User found: {user.Name}");
-                System.Diagnostics.Debug.WriteLine($"📝 Stored hash starts with: {user.Password?.Substring(0, Math.Min(20, user.Password.Length))}");
-                System.Diagnostics.Debug.WriteLine($"🔐 Verifying password...");
+                var hash = BCrypt.Net.BCrypt.HashPassword("AdminUser@123");
+                Console.WriteLine(hash);
+                Console.WriteLine(BCrypt.Net.BCrypt.Verify("AdminUser@123", hash)); // True
 
                 bool isPasswordValid = BC.Verify(loginDTO.Password, user.Password);
                 System.Diagnostics.Debug.WriteLine($"🔐 Password valid: {isPasswordValid}");
