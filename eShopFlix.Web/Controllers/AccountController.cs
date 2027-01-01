@@ -3,6 +3,7 @@ using eShopFlix.Web.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Net;
 using System.Text.Json;
+using System.Diagnostics;
 
 namespace eShopFlix.Web.Controllers
 {
@@ -44,7 +45,15 @@ namespace eShopFlix.Web.Controllers
             }
             catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException)
             {
+                var errorMsg = $"[{DateTime.UtcNow:yyyy-MM-dd HH:mm:ss}] LOGIN ERROR - {ex.GetType().Name}: {ex.Message}";
+                System.Diagnostics.Debug.WriteLine(errorMsg);
                 ModelState.AddModelError(string.Empty, "Unable to sign in right now. Please try again later.");
+            }
+            catch (Exception ex)
+            {
+                var errorMsg = $"[{DateTime.UtcNow:yyyy-MM-dd HH:mm:ss}] UNEXPECTED ERROR - {ex.GetType().Name}: {ex.Message}";
+                System.Diagnostics.Debug.WriteLine(errorMsg);
+                throw;
             }
 
             return View(loginModel);

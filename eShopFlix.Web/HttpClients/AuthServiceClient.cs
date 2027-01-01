@@ -1,6 +1,7 @@
 ﻿using eShopFlix.Web.Models;
 using System.Net;
 using System.Text.Json;
+using System.Diagnostics;
 
 namespace eShopFlix.Web.HttpClients
 {
@@ -17,21 +18,20 @@ namespace eShopFlix.Web.HttpClients
         {
             try
             {
-                Console.WriteLine($"🔍 Calling API: {_httpClient.BaseAddress}api/Auth/Login");
-                Console.WriteLine($"📧 Email: {loginModel.Email}");
+                var baseUrl = _httpClient.BaseAddress?.ToString() ?? "Unknown";
+                var logMsg = $"[{DateTime.UtcNow:yyyy-MM-dd HH:mm:ss}] LOGIN ATTEMPT - Email: {loginModel.Email}, API: {baseUrl}api/Auth/Login";
+                System.Diagnostics.Debug.WriteLine(logMsg);
 
                 using var response = await _httpClient.PostAsJsonAsync("api/Auth/Login", loginModel);
 
-                Console.WriteLine($"📊 Response Status: {response.StatusCode}");
-                var content = await response.Content.ReadAsStringAsync();
-                Console.WriteLine($"📄 Response: {content}");
+                var responseBody = await response.Content.ReadAsStringAsync();
+                var statusLog = $"[{DateTime.UtcNow:yyyy-MM-dd HH:mm:ss}] RESPONSE - Status: {response.StatusCode}, Body: {responseBody}";
+                System.Diagnostics.Debug.WriteLine(statusLog);
 
                 if (response.StatusCode == HttpStatusCode.BadRequest)
                 {
-                    // The API also returns 400 for model validation errors.
-                    if (content == "Invalid email or password.")
+                    if (responseBody == "Invalid email or password.")
                     {
-                        Console.WriteLine("❌ Invalid credentials");
                         return null;
                     }
                 }
@@ -42,9 +42,8 @@ namespace eShopFlix.Web.HttpClients
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"❌ Exception: {ex.GetType().Name} - {ex.Message}");
-                if (ex.InnerException != null)
-                    Console.WriteLine($"❌ Inner: {ex.InnerException.Message}");
+                var errorLog = $"[{DateTime.UtcNow:yyyy-MM-dd HH:mm:ss}] ERROR - {ex.GetType().Name}: {ex.Message} | Inner: {ex.InnerException?.Message}";
+                System.Diagnostics.Debug.WriteLine(errorLog);
                 throw;
             }
         }
