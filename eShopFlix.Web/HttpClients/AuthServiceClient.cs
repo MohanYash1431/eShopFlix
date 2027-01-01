@@ -15,20 +15,38 @@ namespace eShopFlix.Web.HttpClients
 
         public async Task<UserModel?> LoginAsync(LoginModel loginModel)
         {
-            using var response = await _httpClient.PostAsJsonAsync("api/Auth/Login", loginModel);
-            if (response.StatusCode == HttpStatusCode.BadRequest)
+            try
             {
-                // The API also returns 400 for model validation errors.
-                var error = await response.Content.ReadAsStringAsync();
-                if (error == "Invalid email or password.")
-                {
-                    return null;
-                }
-            }
+                Console.WriteLine($"🔍 Calling API: {_httpClient.BaseAddress}api/Auth/Login");
+                Console.WriteLine($"📧 Email: {loginModel.Email}");
 
-            response.EnsureSuccessStatusCode();
-            return await response.Content.ReadFromJsonAsync<UserModel>()
-                ?? throw new JsonException("The login response did not contain a user.");
+                using var response = await _httpClient.PostAsJsonAsync("api/Auth/Login", loginModel);
+
+                Console.WriteLine($"📊 Response Status: {response.StatusCode}");
+                var content = await response.Content.ReadAsStringAsync();
+                Console.WriteLine($"📄 Response: {content}");
+
+                if (response.StatusCode == HttpStatusCode.BadRequest)
+                {
+                    // The API also returns 400 for model validation errors.
+                    if (content == "Invalid email or password.")
+                    {
+                        Console.WriteLine("❌ Invalid credentials");
+                        return null;
+                    }
+                }
+
+                response.EnsureSuccessStatusCode();
+                return await response.Content.ReadFromJsonAsync<UserModel>()
+                    ?? throw new JsonException("The login response did not contain a user.");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"❌ Exception: {ex.GetType().Name} - {ex.Message}");
+                if (ex.InnerException != null)
+                    Console.WriteLine($"❌ Inner: {ex.InnerException.Message}");
+                throw;
+            }
         }
 
 
