@@ -19,10 +19,10 @@ namespace eShopFlix.Web.HttpClients
             try
             {
                 var baseUrl = _httpClient.BaseAddress?.ToString() ?? "Unknown";
-                var logMsg = $"[{DateTime.UtcNow:yyyy-MM-dd HH:mm:ss}] LOGIN ATTEMPT - Email: {loginModel.Email}, API: {baseUrl}api/Auth/Login";
+                var logMsg = $"[{DateTime.UtcNow:yyyy-MM-dd HH:mm:ss}] LOGIN ATTEMPT - Email: {loginModel.Email}, API: {baseUrl}auth/Login";
                 System.Diagnostics.Debug.WriteLine(logMsg);
 
-                using var response = await _httpClient.PostAsJsonAsync("api/Auth/Login", loginModel);
+                using var response = await _httpClient.PostAsJsonAsync("auth/Login", loginModel);
 
                 var responseBody = await response.Content.ReadAsStringAsync();
                 var statusLog = $"[{DateTime.UtcNow:yyyy-MM-dd HH:mm:ss}] RESPONSE - Status: {response.StatusCode}, Body: {responseBody}";
@@ -52,7 +52,7 @@ namespace eShopFlix.Web.HttpClients
         // SignUpUserAsync method sends a POST request to the "auth/SignUp" endpoint with the provided signUpModel and role.
         public async Task<bool> SignUpUserAsync(SignUpModel signUpModel, string role)
         {
-            var response = await _httpClient.PostAsJsonAsync($"api/Auth/SignUp?Role={role}", signUpModel);
+            var response = await _httpClient.PostAsJsonAsync($"auth/SignUp?Role={role}", signUpModel);
             return response.IsSuccessStatusCode;
         }
     }
