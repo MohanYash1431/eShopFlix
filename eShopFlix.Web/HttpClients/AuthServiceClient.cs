@@ -19,14 +19,13 @@ namespace eShopFlix.Web.HttpClients
             try
             {
                 var baseUrl = _httpClient.BaseAddress?.ToString() ?? "Unknown";
-                var logMsg = $"[{DateTime.UtcNow:yyyy-MM-dd HH:mm:ss}] LOGIN ATTEMPT - Email: {loginModel.Email}, API: {baseUrl}auth/Login";
-                System.Diagnostics.Debug.WriteLine(logMsg);
+                System.Diagnostics.Debug.WriteLine($"🔍 [{DateTime.UtcNow:HH:mm:ss}] LOGIN: Email={loginModel.Email}, URL={baseUrl}auth/Login");
 
                 using var response = await _httpClient.PostAsJsonAsync("auth/Login", loginModel);
 
                 var responseBody = await response.Content.ReadAsStringAsync();
-                var statusLog = $"[{DateTime.UtcNow:yyyy-MM-dd HH:mm:ss}] RESPONSE - Status: {response.StatusCode}, Body: {responseBody}";
-                System.Diagnostics.Debug.WriteLine(statusLog);
+                System.Diagnostics.Debug.WriteLine($"📊 [{DateTime.UtcNow:HH:mm:ss}] STATUS: {(int)response.StatusCode} - {response.StatusCode}");
+                System.Diagnostics.Debug.WriteLine($"📝 [{DateTime.UtcNow:HH:mm:ss}] BODY: {responseBody}");
 
                 if (response.StatusCode == HttpStatusCode.BadRequest)
                 {
@@ -34,6 +33,9 @@ namespace eShopFlix.Web.HttpClients
                     {
                         return null;
                     }
+                    // If we get 400 but not the expected message, something else is wrong
+                    System.Diagnostics.Debug.WriteLine($"⚠️ [{DateTime.UtcNow:HH:mm:ss}] 400 BAD REQUEST with unexpected body: {responseBody}");
+                    return null;
                 }
 
                 response.EnsureSuccessStatusCode();
@@ -42,8 +44,7 @@ namespace eShopFlix.Web.HttpClients
             }
             catch (Exception ex)
             {
-                var errorLog = $"[{DateTime.UtcNow:yyyy-MM-dd HH:mm:ss}] ERROR - {ex.GetType().Name}: {ex.Message} | Inner: {ex.InnerException?.Message}";
-                System.Diagnostics.Debug.WriteLine(errorLog);
+                System.Diagnostics.Debug.WriteLine($"❌ [{DateTime.UtcNow:HH:mm:ss}] {ex.GetType().Name}: {ex.Message}");
                 throw;
             }
         }

@@ -60,18 +60,36 @@ namespace AuthService.Application.Services
 
         public UserDTO LoginUser(LoginDTO loginDTO)
         {
+            System.Diagnostics.Debug.WriteLine($"🔍 UserAppService.LoginUser - Email: {loginDTO.Email}");
+
             User user = _userRepository.GetUserByEmail(loginDTO.Email);
 
             if(user != null)
             {
+                System.Diagnostics.Debug.WriteLine($"✅ User found: {user.Name}");
+                System.Diagnostics.Debug.WriteLine($"📝 Stored hash starts with: {user.Password?.Substring(0, Math.Min(20, user.Password.Length))}");
+                System.Diagnostics.Debug.WriteLine($"🔐 Verifying password...");
+
                 bool isPasswordValid = BC.Verify(loginDTO.Password, user.Password);
+                System.Diagnostics.Debug.WriteLine($"🔐 Password valid: {isPasswordValid}");
+
                 if (isPasswordValid)
                 {
+                    System.Diagnostics.Debug.WriteLine($"✅ Login successful");
                     UserDTO model = _mapper.Map<UserDTO>(user);
                     model.Token = GenerateJWT(model);
                     return model;
                 }
+                else
+                {
+                    System.Diagnostics.Debug.WriteLine($"❌ Password verification failed");
+                }
             }
+            else
+            {
+                System.Diagnostics.Debug.WriteLine($"❌ User not found: {loginDTO.Email}");
+            }
+
             return null;
         }
 
